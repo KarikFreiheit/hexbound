@@ -1,0 +1,8 @@
+/* The button that turns the board over while you aim (sideart.js) */
+#sdp{left:100px;bottom:30px;width:48px;height:48px;background:#0c0615;box-shadow:0 0 0 1.5px var(--brass),0 3px 0 1px #0c0615;color:#7fe3ff}
+#sdp[hidden]{display:none}
+#sdp svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+#sdp.far{color:#ffcf9a}
+#sdp b{position:absolute;right:-5px;top:-5px;min-width:21px;height:21px;padding:0 4px;border-radius:11px;background:#1d1230;box-shadow:0 0 0 1.5px currentColor;color:inherit;font-size:var(--t1);line-height:21px}
+#sdp:active{transform:translateY(2px)}
+@media (max-width:370px){#sdp{left:93px;width:44px;height:44px}}

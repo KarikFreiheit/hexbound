@@ -1,0 +1,73 @@
+/* One font, six sizes, three weights: every screen and every word on the board uses these. Canvas text uses cf() in ui.js. */
+@font-face{font-family:Hexa;src:url(fonts/hexa.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--f:Hexa,"Trebuchet MS",sans-serif;--t1:13px;--t2:15px;--t3:17px;--t4:21px;--t5:28px;--t6:46px;--wr:500;--wb:700;--wh:800}
+
+/* ---------- The play screen ----------
+   Three materials and nothing else: dark glass, a thin brass rim, and light. Mint light is yours, the light in the left button is the colour of your wizard's power, red is what will hurt you. */
+:root{--glass:linear-gradient(#35254ff2,#160d25f2);--brass:#b48a52;--brass2:#f0cf95}
+#hud{isolation:isolate;position:absolute;inset:0 0 auto;padding:8px 10px 0;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto 44px;gap:3px 10px;align-items:center;background:linear-gradient(#0d0616f0 30%,#0d0616a6 68%,#0d061600)}
+#hud button{pointer-events:auto}
+/* health */
+#life{position:relative;height:34px;display:flex;align-items:center}
+#hrt{position:absolute;left:0;top:-2px;width:38px;height:38px;z-index:1;filter:drop-shadow(0 2px 3px #000a)}#hrt .ht{fill:#3fd07c;transition:fill .3s}
+.mid #hrt .ht{fill:#ffb03a}.low #hrt .ht{fill:#ff5068;transform-origin:20px 20px;animation:beat .8s infinite}@keyframes beat{0%,40%,100%{transform:none}15%{transform:scale(1.18)}28%{transform:scale(.96)}}
+.hb{position:absolute;left:19px;right:0;top:6px;height:22px;border-radius:4px 11px 11px 4px;background:#0c0615;box-shadow:0 0 0 1.5px var(--brass),0 0 0 3px #0c0615,inset 0 2px 4px #000;overflow:hidden}
+.hb i{position:absolute;inset:0;transform-origin:0 0}
+#hp{background:linear-gradient(#8bf5b4,#37bd70 38%,#1f8a4e);transition:transform .25s,background .3s}#hg{background:#fff1c4;transition:transform .7s .25s}
+.mid #hp{background:linear-gradient(#ffe08a,#f0a02c 38%,#b86c12)}.low #hp{background:linear-gradient(#ff9aa8,#ea3f5a 38%,#a01c38)}
+#hd{right:auto!important;background:repeating-linear-gradient(115deg,#ff3f5c 0 5px,#7d1029 5px 10px);transition:left .25s,width .25s;animation:hd 1.1s infinite alternate ease-in-out}@keyframes hd{from{opacity:.55}}
+#ht{position:relative;z-index:1;margin-left:46px;font-size:var(--t1);font-weight:var(--wb);line-height:22px;text-shadow:0 1px 2px #000,0 0 3px #000c;white-space:nowrap}#ht b{font-size:var(--t3);font-weight:var(--wh)}
+#hn{position:relative;z-index:1;margin-left:auto;margin-right:7px;font-style:normal;font-size:var(--t2);font-weight:var(--wh);line-height:18px;color:#ffd0d6;background:#5c0f24;box-shadow:0 0 0 1px #ff5068;border-radius:6px;padding:0 6px}
+.dead #hn{background:#ff3f5c;color:#fff;animation:beat .8s infinite}
+/* casts: candles */
+#cn{display:flex;align-items:flex-end;gap:5px;height:34px;padding-bottom:7px}#cn::before{content:attr(data-n);font-size:var(--t4);font-weight:var(--wh);line-height:20px;margin-right:2px;text-shadow:0 1px 3px #000}
+#cn.many{gap:3px}
+#cn i{position:relative;width:6px;height:5px;border-radius:2px 2px 1px 1px;background:#6d6480;flex:none}
+#cn .to,#cn .now{height:13px;background:linear-gradient(90deg,#fff6e0,#d8bf94)}
+#cn .to::before,#cn .now::before{content:"";position:absolute;left:50%;bottom:calc(100% + 1px);width:5px;height:7px;margin-left:-2.5px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#ffc45a}
+#cn .now::before{width:8px;height:12px;margin-left:-4px;background:radial-gradient(circle at 50% 75%,#fff 20%,#5ff5e0 60%);box-shadow:0 0 10px 3px #5ff5e0a0;animation:flick .5s infinite alternate ease-in-out;transform-origin:50% 100%}@keyframes flick{to{transform:scale(.9,1.12) skewX(4deg)}}
+#cn.last::before{color:#ff8a96}#cn.last .now::before{background:radial-gradient(circle at 50% 75%,#fff 20%,#ff5068 60%);box-shadow:0 0 10px 3px #ff5068a0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pz{width:44px;height:44px;margin:-5px 0;padding:0;background:none;display:grid;place-items:center;color:#e9dcff;border-radius:12px}
+/* second row: the stage and your spells. While a spell flies: kills and what you won. Messages take the left side */
+#h2{grid-column:1/5;display:flex;align-items:center;gap:8px;height:40px}
+#wl{flex:1;height:40px;padding:0 0 0 3px;background:none;text-align:left;line-height:1.2;text-shadow:0 1px 3px #000,0 0 2px #000;overflow:hidden}#wl b,#wl>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wn{font-size:var(--t2);font-weight:var(--wb)}#wt{font-size:var(--t1);font-weight:var(--wb);color:#cdbfe4}#wt em{font-style:normal;color:color-mix(in srgb,var(--c) 45%,#fff)}#wt .ic{width:17px;height:17px;border-radius:5px;vertical-align:-4px;margin-right:5px}#wt u{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 2px}#wt u:not(:nth-of-type(1)){display:none}
+#skb{position:relative;flex:none;height:38px;display:flex;align-items:center;gap:7px;padding:0 5px 0 7px;border-radius:12px;background:var(--glass);box-shadow:0 0 0 1.5px var(--brass),0 0 0 3px #0c0615,0 3px 8px #0009;color:var(--paper)}#skb::after{content:"";position:absolute;inset:-4px}
+#skn{order:-1;font-size:var(--t2);font-weight:var(--wb)}
+#hs{display:flex;align-items:center}#hs span{display:flex;align-items:center;gap:3px;border-radius:7px;box-shadow:0 0 0 1.5px #1a1026}#hs span+span{margin-left:-5px}#hs svg{width:23px;height:23px;border-radius:7px;display:block}#hs i{font-style:normal;font-size:var(--t2);font-weight:var(--wh);padding:0 0 0 2px}
+#hs.few span{box-shadow:none}#hs.few span+span{margin-left:8px}
+#skp{min-width:28px;height:28px;padding:0 7px;border-radius:8px;font-size:var(--t3);font-weight:var(--wh);background:#0c0615;color:#a99fbd}
+#skb.hot #skp{background:var(--mint);color:var(--ink)}#skb.hot{box-shadow:0 0 0 1.5px var(--mint),0 0 0 3px #0c0615,0 0 14px #5ff5e066}
+#skb.big #skp{background:#ffd45e;color:var(--ink)}#skb.big{box-shadow:0 0 0 1.5px #ffd45e,0 0 0 3px #0c0615,0 0 16px #ffd45e88}
+#skb:active{transform:translateY(2px)}#skb:disabled{opacity:.7}
+#tray{display:contents}#kl,#lt{display:none}
+#h2.fly #skb{display:none}#h2.kls #wl{display:none}
+#h2.kls #kl{display:flex;flex:1;align-items:baseline;gap:6px;font-size:var(--t2);font-weight:var(--wb);text-shadow:0 1px 3px #000,0 0 3px #000;transform-origin:0 50%;white-space:nowrap}#kl b{font-size:var(--t5);font-weight:var(--wh);line-height:1}#kl em{font-style:normal;margin-left:4px}
+#h2.fly #lt{display:flex;gap:7px;align-items:center;padding-right:6px}#lt span{position:relative;display:block}#lt svg{width:30px;height:30px;border-radius:9px;display:block;box-shadow:0 0 0 1.5px var(--brass2),0 0 0 3px #0c0615}#lt i{position:absolute;right:-6px;bottom:-5px;font-style:normal;font-size:var(--t1);font-weight:var(--wh);line-height:16px;min-width:16px;text-align:center;border-radius:8px;background:#0c0615;padding:0 4px}
+#lt .nw{animation:nw .4s cubic-bezier(.3,1.8,.5,1)}@keyframes nw{from{transform:scale(1.6);filter:brightness(2)}}
+#lt .lit svg{border-radius:50%;width:32px;height:32px;box-shadow:0 0 0 2px var(--c),0 0 16px 3px var(--c)}#lt .lit{animation:nw .3s}
+#lt{order:2}#lt:empty{display:none!important}#note{order:1;flex:1;align-self:flex-start;min-height:38px;display:flex;align-items:center;justify-content:center;gap:9px;padding:3px 11px;border-radius:12px;background:var(--glass);box-shadow:0 0 0 1.5px var(--brass),0 0 0 3px #0c0615,0 3px 10px #000a;font-size:var(--t2);font-weight:var(--wb);line-height:17px;text-align:left;text-wrap:balance}#note svg{flex:none;width:26px;height:26px;border-radius:8px}
+#h2.nt #wl,#h2.nt #kl,#h2.nt #hs,#h2.nt #skn{display:none}#h2.nt #skb{padding-left:5px}
+#skb{order:3}#skp{display:flex;align-items:center;gap:4px;justify-content:center}#skp svg{width:15px;height:15px;margin-top:-2px}
+/* The power and Cast: two long hexagons at the wizard's sides, one under each thumb. Flat, no shine.
+   Cast is mint like every main button and carries the spells about to fly. The power is its quiet neighbour: --c its colour, --q how full (0 to 1) */
+.rnd{--hex:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);position:absolute;bottom:12px;height:66px;padding:2px 0 0;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;line-height:1;font-weight:var(--wh);clip-path:var(--hex);transition:background .2s,color .2s}
+#fire{right:8px;width:136px;flex-direction:column;flex-wrap:nowrap;gap:5px;background:var(--mint);color:var(--ink)}#fire span{font-size:var(--t5);line-height:24px}
+#fsp{display:flex;gap:3px;height:17px;font-style:normal}#fsp svg{width:17px;height:17px;opacity:.75;transition:opacity .3s}#fsp .out{opacity:.22}
+#fire:disabled{background:#241936;color:#b9acd2}#fire:disabled span{font-size:var(--t3)}
+#rage{left:8px;width:124px;gap:2px 6px;background:#1d142e;color:#b9acd2}
+#rage .liq{position:absolute;inset:0;background:color-mix(in srgb,var(--c,#ffd45e) 26%,#1d142e);transform-origin:0 0;transform:scaleX(var(--q,0));transition:transform .4s}
+#rage svg{position:relative;flex:none;width:24px;height:24px;fill:currentColor}#rage b{position:relative;width:100%;text-align:center;font-size:var(--t2);font-weight:var(--wb);white-space:nowrap}
+#rage em{position:relative;font-style:normal;font-size:var(--t3);color:#fff}
+#rage.off{opacity:.45}#rage.rdy{color:#fff}#rage.rdy svg{fill:color-mix(in srgb,var(--c) 75%,#fff)}#rage.rdy .liq{animation:rdy 1.1s infinite alternate ease-in-out}@keyframes rdy{to{background:color-mix(in srgb,var(--c) 46%,#1d142e)}}
+/* armed: a rim of light in the power's colour */
+#rage.on{background:var(--c);color:#fff}#rage.on .liq{inset:3px;clip-path:var(--hex);background:color-mix(in srgb,var(--c) 34%,#1d142e)}#rage.on svg{fill:#fff;transform:scale(1.15)}
+#fire:active:not(:disabled),#rage:active,.rnd:focus-visible{filter:brightness(1.15)}
+/* while the camera looks over a long board there is nothing to press: the stage name stands there instead */
+.look .rnd{opacity:0;pointer-events:none}
+/* first-run tips */
+#tip{position:absolute;z-index:3;pointer-events:none;background:var(--paper);color:var(--ink);font-weight:var(--wb);font-size:var(--t2);line-height:1.25;border-radius:14px;padding:9px 14px;max-width:250px;text-align:center;box-shadow:0 0 0 1.5px var(--brass),0 5px 22px #000a;animation:rise .25s backwards}#tip::after{content:"";position:absolute;border:9px solid transparent}
+body:has(#ov:not([hidden])) #tip{display:none}#tip.mid{left:0;right:0;margin:auto;width:max-content;bottom:150px}#tip.mid::after{display:none}#tip.fire{right:14px;bottom:92px}#tip.fire::after{right:52px;top:100%;border-top-color:var(--paper)}#tip.rage{left:14px;bottom:92px}#tip.rage::after{left:46px;top:100%;border-top-color:var(--paper)}#tip.skill{right:12px;top:98px}#tip.skill::after{right:20px;bottom:100%;border-bottom-color:var(--paper)}
+#tip i{position:absolute;left:50%;top:-74px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff8;border:3px solid #fff;animation:sw 1.7s infinite alternate ease-in-out}@keyframes sw{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+@media (max-width:370px){#hud{gap:0 8px;padding:5px 9px 0}#h2{height:38px}#rage{left:5px;width:118px}#fire{right:5px;width:130px}}

@@ -1,0 +1,16 @@
+#rlb{min-width:44px;height:44px;margin:-5px 0;padding:0 4px;background:none;display:flex;align-items:center;justify-content:center;gap:4px;color:#e9dcff;border-radius:12px;font-size:var(--t2);font-weight:var(--wb)}
+#rlb svg{width:20px;height:20px}
+.exg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:100%;max-width:356px}
+.exg button{position:relative;padding:0;border-radius:13px;background:none;aspect-ratio:1;box-shadow:0 0 0 2px var(--q,#fff3)}
+.exg svg{width:100%;height:100%;border-radius:13px;display:block}
+.exg .q1_{--q:#7fb8ff}.exg .q2_{--q:#b98cff}.exg .q3_{--q:#ffc24a}.exg .q4_{--q:#ff6f86}
+.exg .on{box-shadow:0 0 0 3px #fff}
+.exg i{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:var(--t1);font-weight:var(--wb);background:#120a1c;color:#fff;border-radius:8px;padding:0 5px}
+.exg .aw::after{content:"";position:absolute;left:5px;top:5px;width:9px;height:9px;border-radius:9px;background:var(--mint);box-shadow:0 0 0 2px #120a1c}
+.exr .exc{position:sticky;top:46px;z-index:2;min-height:112px;animation:none}
+.dim.exr>:last-child{margin-bottom:0}.dim.exr>:first-child{margin-top:0}
+.exs textarea{width:100%;max-width:350px;font-size:var(--t3);border-radius:12px;border:0;padding:10px;background:#fff1;color:#fff}
+#ht s{text-decoration:none}
+/* the relic button takes its room from the candles and the small words */
+@media (max-width:420px){#cn.many i:nth-child(n+5){display:none}}
+@media (max-width:380px){#ht s{display:none}#rlb{min-width:38px;padding:0}#hud{gap:0 6px}}

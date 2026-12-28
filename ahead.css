@@ -1,0 +1,42 @@
+/* What lies ahead (ahead.js). --c: the colour of the thing behind the seal */
+.hdseal{display:block;overflow:visible}
+.hdr{fill:#0c0615;stroke:#b48a52;stroke-width:2}
+.hdg{fill:color-mix(in srgb,var(--c) 26%,#120a1c)}
+.hdi{opacity:.5}.hdm{fill:#fff;opacity:.07}
+.hdx path{fill:none;stroke:color-mix(in srgb,var(--c) 45%,#fff);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* the two inside keep moving, so there is clearly something in there */
+.hda{animation:hda 3.4s infinite alternate ease-in-out}.hdb{animation:hdb 3.4s infinite alternate ease-in-out}.hdc{animation:hdc 1.7s infinite alternate ease-in-out}
+@keyframes hda{to{transform:translate(4px,1px)}}@keyframes hdb{to{transform:translate(-4px,-1px)}}@keyframes hdc{from{opacity:.25}to{opacity:.95}}
+.hdseal.open .hdi{opacity:1}.hdseal.open .hdx,.hdseal.open .hdm{display:none}.hdseal.open .hdg{fill:color-mix(in srgb,var(--c) 40%,#120a1c)}
+/* home: beside the wizard */
+#gap{position:relative}
+.hds{position:absolute;bottom:4px;left:-6px;width:112px;padding:0;background:none;pointer-events:auto;font-size:var(--t1);line-height:1.15;text-shadow:0 1px 3px #000,0 0 3px #000}
+.hds+.hds{left:auto;right:-6px}.hds .hdseal{width:74px;height:74px;margin:0 auto 2px}.hds b{display:block;font-size:var(--t2);font-weight:var(--wh)}.hds small{font-size:var(--t1);font-weight:var(--wb);opacity:.9}
+.hds:active{transform:scale(.96)}
+/* the row above Play: two side by side as before, from three on small upright ones, all in one row up to five */
+#chips:has(>:nth-child(3)){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}#chips:has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+#chips:has(>:nth-child(3))>button{flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:5px 2px 6px;text-align:center;font-size:var(--t2);line-height:1.05;position:relative}
+#chips:has(>:nth-child(3))>button :is(svg,canvas):first-child{width:28px;height:28px;margin:0}#chips:has(>:nth-child(3))>button small{display:none}#chips:has(>:nth-child(5))>button{font-size:var(--t1)}
+/* small, the wizard's button keeps the word above the name, two lines and no more */
+#chips:has(>:nth-child(3))>[data-chip=wiz]>span{max-width:100%;max-height:29px;overflow:hidden}#chips:has(>:nth-child(3))>[data-chip=wiz] small{display:block;font-size:var(--t1);line-height:14px}
+/* their page */
+.hdl{gap:9px!important}
+.hdp{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;background:#ffffff0f;border-radius:18px;padding:12px;text-align:left}
+.hdp .hdseal{width:104px;height:104px}.hdp h3{font-size:var(--t4);font-weight:var(--wh);color:var(--paper)}.hdp p{font-size:var(--t2);line-height:1.25;margin:2px 0 7px}
+.hdp small{display:block;font-size:var(--t2);color:color-mix(in srgb,var(--c) 45%,#fff);line-height:1.25}.hdp small b{display:block;font-weight:var(--wb)}.hdp.op small{color:var(--mint);font-weight:var(--wb)}.hdp .alt{margin-top:8px;font-size:var(--t2)}
+/* the odd pieces catch the light */
+.hdsh path:nth-child(3n+1){fill:color-mix(in srgb,var(--c) 34%,#120a1c)}.hdsh path:nth-child(3n){fill:color-mix(in srgb,var(--c) 11%,#120a1c)}
+/* one line on other screens */
+.fi.hdn{width:100%;max-width:350px;grid-template-columns:46px 1fr;background:color-mix(in srgb,var(--c) 15%,#ffffff0a)}.fi.hdn .hdseal{width:46px;height:46px;border-radius:0}.hdn .hdx path{stroke-width:3}
+/* a seal breaks: it shakes, light comes through the cracks, the pieces fly */
+.dim.hdbreak{gap:8px;background:#0c0615}
+.hdbk{position:relative;width:230px;height:230px;margin-bottom:12px}.hdbk>svg{position:absolute;inset:0;width:230px;height:230px}
+.hdbk>i{position:absolute;inset:-70px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 50%,transparent) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(#000 18%,transparent 68%);mask:radial-gradient(#000 18%,transparent 68%);animation:hdray 40s linear infinite,hdup .5s .75s backwards}
+@keyframes hdray{to{transform:rotate(1turn)}}
+.hdbk .hdseal{animation:hdpop .6s .75s backwards cubic-bezier(.2,1.7,.4,1)}@keyframes hdpop{from{transform:scale(1)}35%{transform:scale(1.16)}}
+.hdsh{overflow:visible;animation:hdshk .13s 5 alternate linear}@keyframes hdshk{from{transform:translate(-3px,1px) rotate(-1deg)}to{transform:translate(3px,-2px) rotate(1deg)}}
+.hdsh path{fill:color-mix(in srgb,var(--c) 20%,#120a1c);stroke:color-mix(in srgb,var(--c) 40%,#fff);stroke-width:1.6;transform-origin:60px 60px;opacity:0;animation:hdfly .8s .72s backwards cubic-bezier(.2,.7,.4,1)}
+@keyframes hdfly{from{opacity:1}60%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.5)}}
+#ov.hdbreak>:not(.hdbk){animation:hdup .35s 1.05s backwards}#ov.hdbreak>.hdbk{animation:none}@keyframes hdup{from{opacity:0}}
+.hdt{font-weight:var(--wb);color:color-mix(in srgb,var(--c,#c79bff) 60%,#fff)}#ov.hdbreak h2{font-size:var(--t6)}.dim>.hdw{text-wrap:balance;font-size:var(--t3);margin-bottom:10px}
+@media (max-height:690px){.hds .hdseal{width:62px;height:62px}.hds{bottom:0}}
